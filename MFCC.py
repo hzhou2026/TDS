@@ -8,15 +8,16 @@ import os
 audio_file = os.listdir('train_vocals')
 
 for audio in audio_file:
-    signal, fs = librosa.load(audio)
+    audio_path = os.path.join('train_vocals', audio)
+    signal, fs = librosa.load(audio_path)
 
     # Extract MFCCs
     mfccs = librosa.feature.mfcc(y=signal, n_mfcc=15, sr=fs)
-    print(mfccs)
+    # print(mfccs)
 
     # Guardado de características
     n = audio.split('.')[0]
-    print(n)
+    # print(n)
     np.save('mfccs_' + str(n), mfccs)
 
     # visualize MFCCs
