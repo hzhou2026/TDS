@@ -238,6 +238,7 @@ def predlin(s,p,w):
     ff,h = scipy.signal.freqz(1,ar,len(w),whole=False)
     h2 = spectrum.arma2psd(ar,NFFT=len(w)*2)
     plt.plot(20*np.log10(np.abs(h2[0:len(w)])))
+    return lpc # Lo ha añadido David
    
 
 #Complex cepstrum from python-acoustics

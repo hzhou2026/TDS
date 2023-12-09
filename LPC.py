@@ -1,24 +1,26 @@
 import sys
 import scipy.signal as sig
 sys.path.append('../')
-from tds_utils_22 import *
-import scipy.io.wavfile as wf
 from tds_utils import predlin
-import dataBase
+import scipy.io.wavfile as wf
+import matplotlib.pyplot as plt
+import numpy as np
+import os
 
-filename = 'i_p.wav'
 
-fs, y = wf.read(filename)
+audio_file = os.listdir('train_vocals')
+for audio in audio_file:
+    audio_path = os.path.join('train_vocals', audio)  # Ruta completa del archivo de audio
+    fs, y = wf.read(audio_path)
 
-# obtain frame s2
-s2 = y[0:240]
+    #obtain frame s2
+    s2 = y[0:240]
+    #set LPC order
+    p = 12
 
-# set LPC order
-p = 2
+    N = int(fs*0.03) #length in samples
+    h = sig.hamming(N) #hamming window
 
-N = int(fs*0.03) #length in samples
-h = sig.hamming(N) #hamming window
-# print(s2)
-# print(h)
-# print(N)
-predlin(s2,p,h)
+    lpc_coefs = predlin(s2, p, h)
+    print('Coeficientes LPC:', lpc_coefs)
+    plt.show()
