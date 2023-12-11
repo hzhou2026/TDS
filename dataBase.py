@@ -11,8 +11,9 @@ lpc_dict = {'a': np.load('lpc_a_p.npy'),
             'i': np.load('lpc_i_p.npy'),
             'o': np.load('lpc_o_p.npy'),
             'u': np.load('lpc_u_p.npy')}
+
 # print('A: ')
-# print(mfcc_dict['a'])
+print(mfcc_dict['a'])
 # print()
 # print('E: ')
 # print(mfcc_dict['e'])

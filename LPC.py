@@ -20,8 +20,8 @@ for audio in audio_file:
     # LPC order
     p = 12
 
-    N = int(fs*0.03) # length in samples
-    h = sig.hamming(N) # hamming window
+    N = int(fs*0.03)    # length in samples
+    h = sig.hamming(N)  # hamming window
 
     lpc_coefs = predlin(s2, p, h)
     print('Coeficientes LPC:', lpc_coefs)

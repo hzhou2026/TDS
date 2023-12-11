@@ -3,16 +3,20 @@ from sklearn.model_selection import train_test_split
 import numpy as np
 from sklearn.naive_bayes import GaussianNB
 
-# load datasets and split into test and train
-iris = datasets.load_iris()
-X = iris.data
-y = iris.target
+# # load datasets and split into test and train
+# iris = datasets.load_iris()
+# X = iris.data
+# y = iris.target
+#
+# # 30% de test
+# # split train test
+# X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
 
-# 30% de test
-# split train test
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
-
-
+X_train = np.load('mfccs_a_p.npy')
+print(X_train)
+y_train = ['a'] * 15
+X_test = np.load('mfccsTest_a_g.npy')
+y_test = ['a'] * 15
 # ################################ TRAIN  ################################ #
 
 # Se crea el modelo de NB
@@ -37,7 +41,5 @@ y_hat_NB = model_NB.predict(X_test)
 acc_NB = np.mean(y_test == y_hat_NB)
 print(acc_NB)
 print(y_hat_NB)
-print(y_test)
-print(X_test)
-
-
+# print(y_test)
+# print(X_test)
