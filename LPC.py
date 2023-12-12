@@ -1,11 +1,11 @@
 import sys
 import scipy.signal as sig
-sys.path.append('../')
 from tds_utils import predlin
 import scipy.io.wavfile as wf
 import matplotlib.pyplot as plt
 import numpy as np
 import os
+sys.path.append('../')
 
 
 audio_file = os.listdir('train_vocals')

@@ -12,11 +12,8 @@ from sklearn.naive_bayes import GaussianNB
 # # split train test
 # X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
 
-X_train = np.load('mfccs_a_p.npy')
-print(X_train)
-y_train = ['a'] * 15
-X_test = np.load('mfccsTest_a_g.npy')
-y_test = ['a'] * 15
+X_train = mfcc_train().
+
 # ################################ TRAIN  ################################ #
 
 # Se crea el modelo de NB
@@ -35,7 +32,7 @@ print(model_NB.sigma_)
 # ################################ TEST  ################################ #
 
 # Se predicen las muestras de test, utilizando los valores de la función estimados anteriormente en train
-y_hat_NB = model_NB.predict(X_test)
+y_hat_NB = model_NB.predict(np.array(X_test).reshape(1, -1))
 
 # Se calcula el accuracy (exactitud = nº de actiertos/nº de casos totales)
 acc_NB = np.mean(y_test == y_hat_NB)
