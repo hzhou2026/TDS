@@ -51,8 +51,8 @@ def mfcc_train():
         # plt.title(vocal)
         # plt.show()
 
-    mffc_train = np.array(mffc_train)
-    vocals_train = np.array(vocals_train)
+    mffc_train = np.array(mffc_train).reshape(-1, 1)
+    vocals_train = np.array(vocals_train).reshape(-1, 1)
 
     return mffc_train, vocals_train
 
@@ -91,7 +91,7 @@ def mfcc_test():
             if vocal == 'U' or vocal == 'u':
                 vocals_test.append(['u'])
 
-        mfcc_test = np.array(mfcc_test)
-        vocals_test = np.array(vocals_test)
+        mfcc_test = np.array(mfcc_test).reshape(-1, 1)
+        vocals_test = np.array(vocals_test).reshape(-1, 1)
 
         return mfcc_test, vocals_test
