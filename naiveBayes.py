@@ -2,6 +2,7 @@ from sklearn import datasets
 from sklearn.model_selection import train_test_split
 import numpy as np
 from sklearn.naive_bayes import GaussianNB
+import MFCC as mfcc
 
 # # load datasets and split into test and train
 # iris = datasets.load_iris()
@@ -12,7 +13,13 @@ from sklearn.naive_bayes import GaussianNB
 # # split train test
 # X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
 
-X_train = mfcc_train().
+# Base de Datos
+X_train = mfcc.mfcc_train()[0]
+print(X_train)
+y_train = mfcc.mfcc_train()[1]
+print(y_train)
+X_test = mfcc.mfcc_test()[0]
+y_test = mfcc.mfcc_test()[1]
 
 # ################################ TRAIN  ################################ #
 
