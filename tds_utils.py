@@ -222,22 +222,22 @@ def predlin(s,p,w):
     ar,sigma,lt = spectrum.aryule(x,p)
     
     
-    plt.subplot(3,1,1)
-    plt.plot(s)
-    plt.title("Speech signal")
-    xx = np.arange(0,len(w))
-    plt.plot(xx,w*np.max(s))
-
-    plt.subplot(312)
-    plt.plot(x)
-    plt.title("Windowed signal")
-    
-    plt.subplot(313)
-    S_x = 20*np.log10(np.abs(np.fft.fft(x,2*len(w))))
-    plt.plot(S_x[0:len(w)])
-    ff,h = scipy.signal.freqz(1,ar,len(w),whole=False)
-    h2 = spectrum.arma2psd(ar,NFFT=len(w)*2)
-    plt.plot(20*np.log10(np.abs(h2[0:len(w)])))
+    # plt.subplot(3,1,1)
+    # plt.plot(s)
+    # plt.title("Speech signal")
+    # xx = np.arange(0,len(w))
+    # plt.plot(xx,w*np.max(s))
+    #
+    # plt.subplot(312)
+    # plt.plot(x)
+    # plt.title("Windowed signal")
+    #
+    # plt.subplot(313)
+    # S_x = 20*np.log10(np.abs(np.fft.fft(x,2*len(w))))
+    # plt.plot(S_x[0:len(w)])
+    # ff,h = scipy.signal.freqz(1,ar,len(w),whole=False)
+    # h2 = spectrum.arma2psd(ar,NFFT=len(w)*2)
+    # plt.plot(20*np.log10(np.abs(h2[0:len(w)])))
     return lpc      # Lo ha añadido David
    
 

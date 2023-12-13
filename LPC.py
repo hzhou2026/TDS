@@ -5,11 +5,12 @@ import scipy.io.wavfile as wf
 import matplotlib.pyplot as plt
 import numpy as np
 import os
+import ffmpeg
 sys.path.append('../')
 
 
 audio_file_train = os.listdir('vocals')
-audio_file_test = os.listdir('test_vocals')
+audio_file_test = os.listdir('Audios')
 
 
 def lpc_train():
@@ -22,6 +23,7 @@ def lpc_train():
 
         # obtain frame s2
         s2 = y[0:240]
+        # print(y.shape)
         # LPC order
         p = 12
         N = int(fs*0.03)    # length in samples
@@ -64,15 +66,19 @@ def lpc_test():
     vocals_test = []
 
     for audio in audio_file_test:
-        audio_path = os.path.join('test_vocals', audio)
+        audio_path = os.path.join('Audios', audio)
+        audio_mono = None
+        # for i in audio_path:
+        #     audio_mono = ffmpeg -i stereo.wav -ac 1 mono.wav
         fs, y = wf.read(audio_path)
 
         # obtain frame s2
         s2 = y[0:240]
+        # print(y.shape)
         # LPC order
         p = 12
 
-        N = int(fs * 0.03)  # length in samples
+        N = int((fs-40000) * 0.03)  # length in samples
         h = sig.hamming(N)  # hamming window
 
         # Extracción y guardado de características
@@ -103,3 +109,5 @@ def lpc_test():
     # print(vocals_test)
 
     return lpc_test, vocals_test
+lpc_train()
+lpc_test()

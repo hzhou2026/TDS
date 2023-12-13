@@ -12,8 +12,8 @@ X_test_mfcc, y_test_mfcc = mfcc.mfcc_test()
 # Base de Datos LPC
 X_train_lpc, y_train_lpc = lpc.lpc_train()
 X_test_lpc, y_test_lpc = lpc.lpc_test()
-print(X_train_lpc)
-print(y_train_lpc)
+#print(X_train_lpc)
+#print(y_train_lpc)
 
 # ################################ TRAIN  ################################ #
 
@@ -27,10 +27,10 @@ model_NB_lpc.fit(X_train_lpc, y_train_lpc)
 
 # Media y desviación estándar para las características de cada clase:
 print("Media de la gaussiana para cada clase:\n Columnas = Características \n Filas = Clases\n")
-print(model_NB_mfcc.theta_)
-print('LPC', model_NB_lpc.theta_)
+#print(model_NB_mfcc.theta_)
+#print('LPC', model_NB_lpc.theta_)
 print("Desviación estándar de la gaussiana para cada clase:\n Columnas = Características \n Filas = Clases\n")
-print(model_NB_mfcc.sigma_)
+#print(model_NB_mfcc.sigma_)
 
 
 # ################################ TEST  ################################ #

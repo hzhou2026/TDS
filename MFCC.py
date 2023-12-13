@@ -7,7 +7,7 @@ import numpy as np
 import os
 
 audio_file_train = os.listdir('vocals')  # Pensar en meter mas de cinco vocales
-audio_file_test = os.listdir('test_vocals')  # Audios grabados con nuestras voces
+audio_file_test = os.listdir('Audios')  # Audios grabados con nuestras voces
 
 
 # Train
@@ -67,7 +67,7 @@ def mfcc_test():
     vocals_test = []
 
     for audio in audio_file_test:
-        audio_path = os.path.join('test_vocals', audio)
+        audio_path = os.path.join('Audios', audio)
         signal, fs = librosa.load(audio_path)
 
         # Extract MFCCs
